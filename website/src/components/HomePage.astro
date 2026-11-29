@@ -147,6 +147,25 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
     </dialog>
   ))}
 
+  <section class="section" id="whats-new">
+    <div class="container">
+      <div class="section-heading">
+        <div class="eyebrow">{t.updatesEyebrow}</div>
+        <h2>{t.updatesTitle}</h2>
+        <p>{t.updatesText}</p>
+      </div>
+      <div class="feature-grid update-grid">
+        {t.updates.map((update) => (
+          <article class={`feature-card update-card ${update.accent}`}>
+            <div class="feature-meta"><span>{update.icon}</span><small>{update.number}</small></div>
+            <h3>{update.title}</h3>
+            <p>{update.text}</p>
+          </article>
+        ))}
+      </div>
+    </div>
+  </section>
+
   <section class="section showcase" id="screens">
     <div class="container">
       <div class="section-heading showcase-heading">
@@ -517,6 +536,15 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
     display: grid;
     grid-template-columns: repeat(4, 1fr);
     gap: 15px;
+  }
+
+  .update-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .update-card {
+    min-height: 0;
+    cursor: default;
   }
 
   .feature-card {
@@ -1220,7 +1248,8 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
     }
 
     .highlights-grid,
-    .feature-grid {
+    .feature-grid,
+    .update-grid {
       grid-template-columns: repeat(2, 1fr);
     }
 
@@ -1301,7 +1330,8 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
     }
 
     .highlights-grid,
-    .feature-grid {
+    .feature-grid,
+    .update-grid {
       grid-template-columns: 1fr;
     }
 

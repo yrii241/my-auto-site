@@ -131,6 +131,7 @@ const enAbsolute = new URL(enHref, Astro.site ?? Astro.url.origin);
         </a>
         <nav class="nav" aria-label={t.navLabel}>
           <a href={`${home}#features`}>{t.features}</a>
+          <a href={`${home}#whats-new`}>{t.whatsNew}</a>
           <a href={`${home}#screens`}>{t.app}</a>
           <a class:list={[{ active: path.includes('/blog') }]} href={blogHref}>{t.blog}</a>
         </nav>

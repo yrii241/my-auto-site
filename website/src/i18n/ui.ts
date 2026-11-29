@@ -15,6 +15,14 @@ export interface FeatureCopy {
   result: string;
 }
 
+export interface UpdateCopy {
+  number: string;
+  icon: string;
+  title: string;
+  text: string;
+  accent: string;
+}
+
 export interface HighlightCopy {
   feature: string;
   accent: string;
@@ -69,6 +77,10 @@ interface HomeCopy {
   storyTitle: string;
   storyText: string;
   storyPoints: string[];
+  updatesEyebrow: string;
+  updatesTitle: string;
+  updatesText: string;
+  updates: UpdateCopy[];
   blogEyebrow: string;
   blogTitle: string;
   allArticles: string;
@@ -85,6 +97,7 @@ interface ChromeCopy {
   homeLabel: string;
   navLabel: string;
   features: string;
+  whatsNew: string;
   app: string;
   blog: string;
   download: string;
@@ -108,11 +121,12 @@ export const chrome: Record<Lang, ChromeCopy> = {
   ru: {
     metaTitle: 'My Auto — история вашего автомобиля в одном месте',
     metaDescription:
-      'My Auto помогает вести историю обслуживания, ремонтов, расходов и заправок автомобиля.',
+      'My Auto хранит историю обслуживания, ремонтов и заправок и напоминает о следующей работе по дате или пробегу.',
     skip: 'Перейти к содержанию',
     homeLabel: 'My Auto — главная',
     navLabel: 'Основная навигация',
     features: 'Возможности',
+    whatsNew: 'Новое',
     app: 'Приложение',
     blog: 'Блог',
     download: 'Скачать',
@@ -136,11 +150,12 @@ export const chrome: Record<Lang, ChromeCopy> = {
   en: {
     metaTitle: "My Auto — your car's history in one place",
     metaDescription:
-      'My Auto helps you keep service history, repairs, costs, and fuel records for your car.',
+      'My Auto keeps your service history, repairs, and fuel records, and reminds you of the next job by date or mileage.',
     skip: 'Skip to content',
     homeLabel: 'My Auto — home',
     navLabel: 'Main navigation',
     features: 'Features',
+    whatsNew: 'New',
     app: 'The app',
     blog: 'Blog',
     download: 'Download',
@@ -359,7 +374,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     screensTitleRest: 'Простой интерфейс.',
     storyTitleRest: 'Просто откройте.',
     heroText:
-      'My Auto — удобный журнал вашего автомобиля. Ремонты, заправки, расходы и история обслуживания всегда под рукой.',
+      'My Auto — удобный журнал вашего автомобиля. Ремонты, заправки, напоминания и история обслуживания всегда под рукой.',
     play: 'Скачать в Google Play',
     watchTitle: 'Смотреть возможности',
     watchHint: 'Как это работает',
@@ -436,8 +451,44 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       'Когда меняли масло? Сколько стоил последний ремонт? Какой сейчас пробег? Ответы уже записаны и аккуратно разложены по датам.',
     storyPoints: [
       'Быстрый поиск по истории работ',
+      'Каталог типовых работ при новой записи',
+      'Напоминание о масле и другом обслуживании',
       'Фото чеков и деталей рядом с записью',
       'Экспорт истории в PDF',
+    ],
+    updatesEyebrow: 'Что нового',
+    updatesTitle: 'Машина сама напоминает о себе',
+    updatesText:
+      'История по-прежнему остаётся вашей. К ней добавились экран автомобиля, каталог типовых работ и напоминания по дате и пробегу.',
+    updates: [
+      {
+        number: '01',
+        icon: '⌂',
+        title: 'Экран автомобиля',
+        text: 'Сразу видно пробег, сколько работ просрочено и скоро подойдёт, ближайшее обслуживание и расходы за этот месяц. Внизу — дом, история, добавление, сервис и остальное.',
+        accent: 'blue',
+      },
+      {
+        number: '02',
+        icon: '☰',
+        title: 'Каталог работ',
+        text: 'Новую запись можно начать с типового названия: масло, фильтры, тормоза, подвеска и другие узлы. Название попадает в работу, стоимость и комментарий вы заполняете сами.',
+        accent: 'orange',
+      },
+      {
+        number: '03',
+        icon: '◷',
+        title: 'Напоминания',
+        text: 'После работы можно поставить срок по месяцам, по пробегу или по обоим сразу. Например, масло раз в год или каждые 10 000 км. В день срока приходит уведомление. По километрам приложение предупреждает, когда вы вводите новый пробег и до замены остаётся меньше 1 000 км или срок уже пройден.',
+        accent: 'green',
+      },
+      {
+        number: '04',
+        icon: '↻',
+        title: 'Копии напоминаний',
+        text: 'Напоминания живут отдельно от гаража и заправок. Они входят в файл резервной копии. Старый файл без этого списка текущие напоминания не стирает. Если включена облачная синхронизация, предыдущую копию можно вернуть в аккаунте.',
+        accent: 'violet',
+      },
     ],
     blogEyebrow: 'Полезные материалы',
     blogTitle: 'Блог My Auto',
@@ -458,7 +509,7 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     screensTitleRest: 'A simple interface.',
     storyTitleRest: 'Just open it.',
     heroText:
-      'My Auto is a straightforward journal for your car. Repairs, fuel, costs, and service history stay close at hand.',
+      'My Auto is a straightforward journal for your car. Repairs, fuel, reminders, and service history stay close at hand.',
     play: 'Get it on Google Play',
     watchTitle: 'See the features',
     watchHint: 'How it works',
@@ -535,8 +586,44 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       'When was the oil changed? What did the last repair cost? What is the mileage now? The answers are already saved and sorted by date.',
     storyPoints: [
       'A quick search through the service history',
+      'A catalog of typical jobs when you add a record',
+      'A reminder for oil changes and other service',
       'Photos of receipts and parts next to the record',
       'Export the history to PDF',
+    ],
+    updatesEyebrow: "What's new",
+    updatesTitle: 'The car reminds you itself',
+    updatesText:
+      'The history is still yours. A car home, a catalog of typical jobs, and reminders by date or mileage are now part of it.',
+    updates: [
+      {
+        number: '01',
+        icon: '⌂',
+        title: 'Car home',
+        text: 'You immediately see the mileage, how many jobs are overdue or coming up, the next service, and this month’s costs. Along the bottom: home, history, add, service, and more.',
+        accent: 'blue',
+      },
+      {
+        number: '02',
+        icon: '☰',
+        title: 'Job catalog',
+        text: 'A new record can start from a typical name: oil, filters, brakes, suspension, and other parts. The name goes into the job. You still enter the cost and the comment.',
+        accent: 'orange',
+      },
+      {
+        number: '03',
+        icon: '◷',
+        title: 'Reminders',
+        text: 'After a job you can set a term in months, kilometres, or both. For example, oil once a year or every 10,000 km. A notification arrives on the due day. For kilometres, the app warns you when you enter a new mileage and less than 1,000 km remain, or the interval has already passed.',
+        accent: 'green',
+      },
+      {
+        number: '04',
+        icon: '↻',
+        title: 'Reminder copies',
+        text: 'Reminders live apart from the garage and fuel records. They are included in the file backup. An older file without that list does not erase the current reminders. If cloud sync is on, you can restore a previous copy from the account.',
+        accent: 'violet',
+      },
     ],
     blogEyebrow: 'Useful reading',
     blogTitle: 'My Auto blog',
