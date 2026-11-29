@@ -156,15 +156,60 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
       </div>
       <div class="feature-grid update-grid">
         {t.updates.map((update) => (
-          <article class={`feature-card update-card ${update.accent}`}>
+          <button
+            class={`feature-card update-card ${update.accent}`}
+            type="button"
+            data-feature-open={`update-${update.number}`}
+            aria-haspopup="dialog"
+            aria-controls={`update-${update.number}`}
+          >
             <div class="feature-meta"><span>{update.icon}</span><small>{update.number}</small></div>
             <h3>{update.title}</h3>
             <p>{update.text}</p>
-          </article>
+            <span class="feature-more">{t.more} <i aria-hidden="true">→</i></span>
+          </button>
         ))}
       </div>
     </div>
   </section>
+
+  {t.updates.map((update) => (
+    <dialog class={`feature-dialog guide-dialog ${update.accent}`} id={`update-${update.number}`}>
+      <div class="dialog-shell">
+        <button class="dialog-close" type="button" data-feature-close aria-label={t.close}>×</button>
+        <div class="dialog-visual">
+          <div class="dialog-number">{update.number}</div>
+          <div class="guide-mark" aria-hidden="true">{update.icon}</div>
+        </div>
+        <div class="dialog-content">
+          <div class="dialog-kicker"><span>{update.icon}</span> {t.updatesKicker}</div>
+          <h2>{update.title}</h2>
+          <p class="dialog-purpose">{update.purpose}</p>
+
+          <div class="dialog-section">
+            <h3>{t.whenUseful}</h3>
+            <ul class="dialog-list">
+              {update.situations.map((situation) => <li><span>✓</span>{situation}</li>)}
+            </ul>
+          </div>
+
+          <div class="dialog-section">
+            <h3>{t.howToUse}</h3>
+            <ol class="dialog-steps">
+              {update.steps.map((step, index) => (
+                <li><span>{index + 1}</span><p>{step}</p></li>
+              ))}
+            </ol>
+          </div>
+
+          <div class="dialog-result">
+            <strong>{t.whatYouGet}</strong>
+            <p>{update.result}</p>
+          </div>
+        </div>
+      </div>
+    </dialog>
+  ))}
 
   <section class="section showcase" id="screens">
     <div class="container">
@@ -544,7 +589,28 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
 
   .update-card {
     min-height: 0;
-    cursor: default;
+  }
+
+  .update-card p {
+    padding-bottom: 34px;
+  }
+
+  .feature-dialog.blue { --dialog-color: #3279ff; }
+
+  .guide-mark {
+    z-index: 1;
+    display: grid;
+    width: 132px;
+    height: 132px;
+    place-items: center;
+    border-radius: 36px;
+    background: color-mix(in srgb, var(--dialog-color) 16%, transparent);
+    color: var(--dialog-color);
+    font-size: 62px;
+  }
+
+  .guide-dialog .dialog-visual {
+    min-height: 100%;
   }
 
   .feature-card {
@@ -1262,6 +1328,10 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
       min-height: 390px;
     }
 
+    .guide-dialog .dialog-visual {
+      min-height: 210px;
+    }
+
     .dialog-phone {
       width: 185px;
       height: 355px;
@@ -1361,6 +1431,10 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
 
     .dialog-visual {
       min-height: 310px;
+    }
+
+    .guide-dialog .dialog-visual {
+      min-height: 170px;
     }
 
     .dialog-number {

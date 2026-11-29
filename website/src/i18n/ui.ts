@@ -21,6 +21,10 @@ export interface UpdateCopy {
   title: string;
   text: string;
   accent: string;
+  purpose: string;
+  situations: string[];
+  steps: string[];
+  result: string;
 }
 
 export interface HighlightCopy {
@@ -80,6 +84,7 @@ interface HomeCopy {
   updatesEyebrow: string;
   updatesTitle: string;
   updatesText: string;
+  updatesKicker: string;
   updates: UpdateCopy[];
   blogEyebrow: string;
   blogTitle: string;
@@ -458,36 +463,92 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     ],
     updatesEyebrow: 'Что нового',
     updatesTitle: 'Машина сама напоминает о себе',
-    updatesText:
-      'История по-прежнему остаётся вашей. К ней добавились экран автомобиля, каталог типовых работ и напоминания по дате и пробегу.',
+    updatesText: 'Нажмите карточку — откроется короткая инструкция, как пользоваться этой функцией.',
+    updatesKicker: 'Как пользоваться',
     updates: [
       {
         number: '01',
         icon: '⌂',
         title: 'Экран автомобиля',
-        text: 'Сразу видно пробег, сколько работ просрочено и скоро подойдёт, ближайшее обслуживание и расходы за этот месяц. Внизу — дом, история, добавление, сервис и остальное.',
+        text: 'Сразу видно пробег, сколько работ просрочено и скоро подойдёт, ближайшее обслуживание и расходы за этот месяц.',
         accent: 'blue',
+        purpose: 'Открыть одну машину и сразу понять её состояние, не переходя по разным меню.',
+        situations: [
+          'Нужно понять, пора ли ехать в сервис.',
+          'Хотите добавить ремонт, заправку, пробег или напоминание из одного места.',
+          'Ищете историю работ, статистику или карточку машины.',
+        ],
+        steps: [
+          'В гараже нажмите нужный автомобиль.',
+          'Внизу пять кнопок: «Главная», «История», «Добавить», «Сервис» и «Ещё».',
+          'На «Главной» смотрите пробег, сколько работ просрочено и скоро подойдёт, ближайшее обслуживание и расходы за этот месяц.',
+          '«Добавить» предлагает одно действие: «Ремонт или ТО», «Заправка», «Обновить пробег» или «Напоминание».',
+          '«История» — прежние ремонты. «Сервис» — напоминания. «Ещё» — заправки, статистика, помощник и правка машины.',
+        ],
+        result: 'У каждой машины одна нижняя панель. На ней видно состояние, а новая запись добавляется одной кнопкой.',
       },
       {
         number: '02',
         icon: '☰',
         title: 'Каталог работ',
-        text: 'Новую запись можно начать с типового названия: масло, фильтры, тормоза, подвеска и другие узлы. Название попадает в работу, стоимость и комментарий вы заполняете сами.',
+        text: 'Новую запись можно начать с типового названия: масло, фильтры, тормоза, подвеска и другие узлы.',
         accent: 'orange',
+        purpose: 'Не вспоминать формулировку работы: выбрать готовое название из списка.',
+        situations: [
+          'Записываете масло, фильтры, тормоза, подвеску или другую типовую работу.',
+          'Хотите, чтобы одинаковые работы назывались одинаково.',
+          'После работы с известным сроком хотите сразу поставить напоминание.',
+        ],
+        steps: [
+          'Откройте машину, нажмите «Добавить», затем «Ремонт или ТО».',
+          'В окне новой работы нажмите «Выбрать из списка».',
+          'Откройте раздел, затем узел и нужную работу. Название подставится само.',
+          'Если нужно, поправьте название, укажите стоимость и комментарий и нажмите «Добавить».',
+          'Если у выбранной работы есть обычный срок, приложение предложит напоминание. От него можно отказаться.',
+        ],
+        result: 'В истории остаётся обычная работа. Каталог только помогает с названием и может подсказать напоминание.',
       },
       {
         number: '03',
         icon: '◷',
         title: 'Напоминания',
-        text: 'После работы можно поставить срок по месяцам, по пробегу или по обоим сразу. Например, масло раз в год или каждые 10 000 км. В день срока приходит уведомление. По километрам приложение предупреждает, когда вы вводите новый пробег и до замены остаётся меньше 1 000 км или срок уже пройден.',
+        text: 'Срок можно поставить по месяцам, по пробегу или по обоим сразу. Например, масло раз в год или каждые 10 000 км.',
         accent: 'green',
+        purpose: 'Получить уведомление, когда подходит замена масла или другая повторяющаяся работа.',
+        situations: [
+          'У работы есть срок в месяцах, в километрах или оба сразу.',
+          'Нужно уведомление в день срока.',
+          'Нужно предупреждение, когда пробег приближается к замене.',
+        ],
+        steps: [
+          'Откройте машину, нажмите «Добавить», затем «Напоминание».',
+          'Введите название или выберите его из списка. Укажите, когда работа делалась в последний раз.',
+          'Задайте срок в месяцах, в километрах или оба. Для срока в километрах укажите пробег на момент работы.',
+          'Сохраните и разрешите уведомления, если телефон спросит. В день срока уведомление приходит около 10:00.',
+          'По пробегу уведомление приходит, когда вы вводите новый пробег и до замены осталось меньше 1 000 км или срок уже пройден. Пробег сам не записывается: приложение спрашивает подтверждение.',
+          'На вкладке «Сервис» нажмите «Отметить выполненным», укажите дату и пробег. Можно добавить запись в историю и сразу поставить следующий срок.',
+        ],
+        result: 'Просроченные, скорые и запланированные работы видны на «Главной» и во вкладке «Сервис».',
       },
       {
         number: '04',
         icon: '↻',
         title: 'Копии напоминаний',
-        text: 'Напоминания живут отдельно от гаража и заправок. Они входят в файл резервной копии. Старый файл без этого списка текущие напоминания не стирает. Если включена облачная синхронизация, предыдущую копию можно вернуть в аккаунте.',
+        text: 'Напоминания входят в файл резервной копии. Предыдущую облачную копию можно вернуть отдельно от гаража.',
         accent: 'violet',
+        purpose: 'Сохранить напоминания вместе с журналом и вернуть прежнюю копию, не трогая ремонты и заправки.',
+        situations: [
+          'Делаете файл резервной копии перед сменой телефона.',
+          'Импортируете старый файл и не хотите стереть текущие напоминания.',
+          'В облаке осталась предыдущая копия напоминаний.',
+        ],
+        steps: [
+          'Откройте аккаунт. В разделе «Локальный бэкап» нажмите «Экспорт в файл», задайте пароль не короче 8 символов и сохраните файл.',
+          'Новый файл содержит напоминания. Старый файл без них при импорте текущие напоминания не удаляет.',
+          'Чтобы вернуть облачную копию, в блоке облака нажмите «Восстановить напоминания», выберите дату и подтвердите замену.',
+          'Эта команда меняет только напоминания. Гараж и заправки остаются на месте. Если пункт закрыт, сначала нужна облачная синхронизация.',
+        ],
+        result: 'Напоминания можно унести в файле и вернуть одну из последних облачных копий отдельно от истории ремонтов.',
       },
     ],
     blogEyebrow: 'Полезные материалы',
@@ -593,36 +654,92 @@ export const homeCopy: Record<Lang, HomeCopy> = {
     ],
     updatesEyebrow: "What's new",
     updatesTitle: 'The car reminds you itself',
-    updatesText:
-      'The history is still yours. A car home, a catalog of typical jobs, and reminders by date or mileage are now part of it.',
+    updatesText: 'Tap a card for a short guide on how to use that feature.',
+    updatesKicker: 'How to use it',
     updates: [
       {
         number: '01',
         icon: '⌂',
         title: 'Car home',
-        text: 'You immediately see the mileage, how many jobs are overdue or coming up, the next service, and this month’s costs. Along the bottom: home, history, add, service, and more.',
+        text: 'You immediately see the mileage, how many jobs are overdue or coming up, the next service, and this month’s costs.',
         accent: 'blue',
+        purpose: 'Open one car and see its condition without hunting through menus.',
+        situations: [
+          'You want to know whether the car is due for service.',
+          'You want to add a repair, a fill-up, a mileage reading, or a reminder from one place.',
+          'You are looking for the repair history, statistics, or the car card.',
+        ],
+        steps: [
+          'In the garage, tap the car.',
+          'The bottom bar has five buttons: Home, History, Add, Service, and More.',
+          'Home shows the mileage, how many jobs are overdue or coming up, the next service, and this month’s costs.',
+          'Add offers one action: Repair or service, Fuel, Update mileage, or Reminder.',
+          'History keeps past repairs. Service lists reminders. More opens fuel, statistics, the assistant, and car editing.',
+        ],
+        result: 'Each car has one bottom bar. It shows the current state, and a new record starts from a single button.',
       },
       {
         number: '02',
         icon: '☰',
         title: 'Job catalog',
-        text: 'A new record can start from a typical name: oil, filters, brakes, suspension, and other parts. The name goes into the job. You still enter the cost and the comment.',
+        text: 'A new record can start from a typical name: oil, filters, brakes, suspension, and other parts.',
         accent: 'orange',
+        purpose: 'Pick a ready-made job name instead of trying to remember how to phrase it.',
+        situations: [
+          'You are recording oil, filters, brakes, suspension, or another typical job.',
+          'You want the same jobs to use the same names.',
+          'After a job with a known interval, you want a reminder straight away.',
+        ],
+        steps: [
+          'Open the car, tap Add, then Repair or service.',
+          'In the new-work window, tap Choose from list.',
+          'Open a section, then a part, then the job. The name is filled in for you.',
+          'Edit the name if you want, enter the cost and a comment, then tap Add.',
+          'If that job has a usual interval, the app offers a reminder. You can skip it.',
+        ],
+        result: 'The history still stores an ordinary job. The catalog only helps with the name and can suggest a reminder.',
       },
       {
         number: '03',
         icon: '◷',
         title: 'Reminders',
-        text: 'After a job you can set a term in months, kilometres, or both. For example, oil once a year or every 10,000 km. A notification arrives on the due day. For kilometres, the app warns you when you enter a new mileage and less than 1,000 km remain, or the interval has already passed.',
+        text: 'Set a term in months, kilometres, or both. For example, oil once a year or every 10,000 km.',
         accent: 'green',
+        purpose: 'Get a notification when an oil change or another repeating job is due.',
+        situations: [
+          'A job has a term in months, kilometres, or both.',
+          'You want a notification on the due day.',
+          'You want a warning when the mileage approaches the next change.',
+        ],
+        steps: [
+          'Open the car, tap Add, then Reminder.',
+          'Type a name or choose one from the list. Enter when the job was last done.',
+          'Set a term in months, kilometres, or both. For a kilometre term, enter the mileage at the time of the job.',
+          'Save and allow notifications if the phone asks. On the due day the notification arrives around 10:00.',
+          'A mileage notification arrives when you enter a new reading and less than 1,000 km remain, or the interval has already passed. The mileage is not saved by itself: the app asks you to confirm it.',
+          'On the Service tab, tap Mark done, then enter the date and mileage. You can add a history record and set the next term immediately.',
+        ],
+        result: 'Overdue, upcoming, and planned jobs are visible on Home and on the Service tab.',
       },
       {
         number: '04',
         icon: '↻',
         title: 'Reminder copies',
-        text: 'Reminders live apart from the garage and fuel records. They are included in the file backup. An older file without that list does not erase the current reminders. If cloud sync is on, you can restore a previous copy from the account.',
+        text: 'Reminders are included in the file backup. A previous cloud copy can be restored on its own.',
         accent: 'violet',
+        purpose: 'Keep the reminders with the journal and bring back an older copy without touching repairs or fuel.',
+        situations: [
+          'You are making a file backup before changing phones.',
+          'You are importing an old file and do not want to erase the current reminders.',
+          'A previous copy of the reminders is still in the cloud.',
+        ],
+        steps: [
+          'Open the account. Under Local backup, tap Export to file, set a password of at least 8 characters, and save the file.',
+          'A new file includes the reminders. An older file that has none does not delete the current reminders when you import it.',
+          'To bring back a cloud copy, in the cloud section tap Restore reminders, choose a date, and confirm the replacement.',
+          'That action changes only the reminders. The garage and fuel records stay as they are. If the item is locked, turn on cloud sync first.',
+        ],
+        result: 'You can take the reminders with you in a file and restore one of the latest cloud copies without replacing the repair history.',
       },
     ],
     blogEyebrow: 'Useful reading',
