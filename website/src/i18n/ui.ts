@@ -1,5 +1,6 @@
 export type Lang = 'ru' | 'en';
 export type ImageKey = 'garage' | 'car' | 'repairs' | 'fuel' | 'stats' | 'ai';
+export type ScreenshotImageKey = ImageKey | 'carOverview' | 'maintenanceReminder';
 
 export interface FeatureCopy {
   number: string;
@@ -36,7 +37,7 @@ export interface HighlightCopy {
 }
 
 export interface ScreenshotCopy {
-  image: ImageKey;
+  image: ScreenshotImageKey;
   alt: string;
   label: string;
 }
@@ -441,6 +442,8 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       'Никаких перегруженных таблиц. Важная информация оформлена так, чтобы её было удобно посмотреть даже одной рукой.',
     screenshots: [
       { image: 'garage', alt: 'Гараж с автомобилями в приложении My Auto', label: 'Мой гараж' },
+      { image: 'carOverview', alt: 'Карточка Iveco Daily: пробег, ближайшее ТО и расходы за месяц', label: 'Обзор автомобиля' },
+      { image: 'maintenanceReminder', alt: 'Напоминание о замене масла с остатком срока и просрочкой по пробегу', label: 'Напоминания о ТО' },
       { image: 'car', alt: 'Карточка автомобиля со статистикой', label: 'История автомобиля' },
       { image: 'repairs', alt: 'Список ремонтов автомобиля', label: 'Ремонты' },
       { image: 'fuel', alt: 'Учёт заправок автомобиля', label: 'Топливо' },
@@ -632,6 +635,8 @@ export const homeCopy: Record<Lang, HomeCopy> = {
       'No overloaded tables. The important information is laid out so you can check it with one hand.',
     screenshots: [
       { image: 'garage', alt: 'The garage with cars in My Auto', label: 'My garage' },
+      { image: 'carOverview', alt: 'Iveco Daily overview with mileage, upcoming maintenance, and monthly expenses', label: 'Car overview' },
+      { image: 'maintenanceReminder', alt: 'Oil change reminder with days remaining and mileage overdue', label: 'Maintenance reminders' },
       { image: 'car', alt: 'A car card with statistics', label: 'Car history' },
       { image: 'repairs', alt: 'A list of car repairs', label: 'Repairs' },
       { image: 'fuel', alt: 'Fuel records for a car', label: 'Fuel' },
