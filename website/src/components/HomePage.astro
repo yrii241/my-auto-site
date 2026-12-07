@@ -2,7 +2,7 @@
 import { Image } from 'astro:assets';
 import { getCollection } from 'astro:content';
 import BaseLayout from '../layouts/BaseLayout.astro';
-import { homeCopy, localePath, withBase, type ImageKey, type Lang } from '../i18n/ui';
+import { homeCopy, localePath, withBase, type Lang, type ScreenshotImageKey } from '../i18n/ui';
 import icon from '../../../assets/play_store_icon_512.png';
 import garage from '../../../assets/play_listing_phone/01_garage.jpg';
 import car from '../../../assets/play_listing_phone/02_car.jpg';
@@ -10,6 +10,8 @@ import repairs from '../../../assets/play_listing_phone/03_repairs.jpg';
 import fuel from '../../../assets/play_listing_phone/04_fuel.jpg';
 import stats from '../../../assets/play_listing_phone/05_stats_chart.jpg';
 import ai from '../../../assets/play_listing_phone/06_ai_bmw.jpg';
+import carOverview from '../assets/screenshots/car-overview.webp';
+import maintenanceReminder from '../assets/screenshots/maintenance-reminder.webp';
 import heroBackground from '../../../assets/site/hero-sunset.jpg';
 
 interface Props {
@@ -20,9 +22,15 @@ const { lang } = Astro.props;
 const t = homeCopy[lang];
 const base = import.meta.env.BASE_URL;
 const playUrl = 'https://play.google.com/store/apps/details?id=com.urijakusenko.myauto';
-const images: Record<ImageKey, ImageMetadata> = { garage, car, repairs, fuel, stats, ai };
+const images: Record<ScreenshotImageKey, ImageMetadata> = {
+  garage, car, repairs, fuel, stats, ai, carOverview, maintenanceReminder,
+};
 const features = t.features.map((feature) => ({ ...feature, src: images[feature.image] }));
-const screenshots = t.screenshots.map((screen) => ({ ...screen, src: images[screen.image] }));
+const screenshots = t.screenshots.map((screen) => ({
+  ...screen,
+  src: images[screen.image],
+  fullScreen: screen.image === 'carOverview' || screen.image === 'maintenanceReminder',
+}));
 const posts = (await getCollection('blog', ({ data }) => data.lang === lang)).sort(
   (a, b) => b.data.publishedAt.valueOf() - a.data.publishedAt.valueOf(),
 );
@@ -223,8 +231,15 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
       <div class="screen-scroller">
         {screenshots.map((screen, index) => (
           <figure class:list={['screen-item', { raised: index % 2 === 1 }]}>
-            <div class="screen-frame">
-              <Image src={screen.src} alt={screen.alt} widths={[260, 520]} sizes="260px" loading="lazy" />
+            <div class:list={['screen-frame', { 'full-screen': screen.fullScreen }]}>
+              <Image
+                src={screen.src}
+                alt={screen.alt}
+                widths={[260, Math.min(520, screen.src.width)]}
+                sizes="(max-width: 560px) 208px, 238px"
+                quality={screen.fullScreen ? 90 : undefined}
+                loading="lazy"
+              />
             </div>
             <figcaption>{screen.label}</figcaption>
           </figure>
@@ -984,6 +999,14 @@ const blogHref = withBase(base, localePath(lang, '/blog/'));
     width: 100%;
     height: 100%;
     object-fit: cover;
+  }
+
+  .screen-frame.full-screen {
+    background: #0d1728;
+  }
+
+  .screen-frame.full-screen :global(img) {
+    object-fit: contain;
   }
 
   .screen-item figcaption {
